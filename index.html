@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23856e">
+  <meta name="description" content="문과 시계 바늘을 움직이며 배우는, 인터넷이 필요 없는 각도 학습 앱">
+  <title>각도랑 · 손끝으로 배우는 수학</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./index.html" aria-label="각도랑 처음으로"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7v19h20"/><path d="M7 26 24 9"/><path class="logo-arc" d="M7 16a10 10 0 0 1 7 3"/></svg>각도랑<span>작은 발견, 큰 배움</span></a>
+    <span class="offline"><span aria-hidden="true">✓</span> 인터넷 없이도 배울 수 있어요</span>
+  </header>
+  <main>
+    <nav class="steps" aria-label="학습 단계">
+      <button data-screen="explore" class="step active" aria-current="step"><span class="step-number">1</span> 움직여 보기</button>
+      <span class="step-line" aria-hidden="true"></span>
+      <button data-screen="concept" class="step"><span class="step-number">2</span> 각도 알아보기</button>
+      <span class="step-line" aria-hidden="true"></span>
+      <button data-screen="quiz" class="step"><span class="step-number">3</span> 도전! 각도 퀴즈</button>
+    </nav>
+    <div class="workspace">
+      <section class="introduction">
+        <span class="eyebrow" id="eyebrow">오늘의 발견 · 각도</span>
+        <h1 id="title">벌어질수록,<br>각도는 커져요.</h1>
+        <p class="description" id="description">문이 조금 열렸을 때와 활짝 열렸을 때,<br>무엇이 다를까요? 직접 움직여 보세요.</p>
+        <div class="tip"><span class="tip-icon" aria-hidden="true">✦</span><p id="tip">각도는 두 선이 <strong>벌어진 정도</strong>예요.<br>선의 길이가 달라도 각도는 같아요.</p></div>
+        <div id="concept-cards" class="concept-cards" hidden>
+          <button data-angle="45"><span class="mini-angle acute" aria-hidden="true">∠</span><span><strong>예각</strong><small>0°보다 크고 90°보다 작아요</small></span></button>
+          <button data-angle="90"><span class="mini-angle" aria-hidden="true">∟</span><span><strong>직각</strong><small>반듯한 모서리처럼, 딱 90°</small></span></button>
+          <button data-angle="135"><span class="mini-angle obtuse" aria-hidden="true">∠</span><span><strong>둔각</strong><small>90°보다 크고 180°보다 작아요</small></span></button>
+        </div>
+        <div class="learning-record"><div class="record-heading"><span>나의 작은 발자국</span><span id="progress-text">0 / 3 단계</span></div><div class="progress-track"><div id="progress-bar"></div></div><p><span class="stars" id="stars" aria-label="모은 별 0개">☆☆☆☆☆</span><span id="reward-text">차근차근, 나만의 속도로!</span></p></div>
+      </section>
+      <section class="activity" aria-label="각도 학습 활동">
+        <div class="activity-head" id="activity-head"><div class="mode-switch" aria-label="체험 도구"><button data-mode="door" class="selected" aria-pressed="true">문 열기</button><button data-mode="clock" aria-pressed="false">시계 바늘</button></div><span class="activity-tag" id="activity-tag">자유롭게 움직여요</span></div>
+        <div class="question-heading" id="question-heading" hidden><span id="question-count"></span><h2 id="question-title"></h2></div>
+        <div class="diagram-wrap" id="diagram-wrap">
+          <div class="angle-display"><strong id="angle-value">45<span>°</span></strong><span id="angle-type">예각 · 직각보다 작아요</span></div>
+          <svg id="diagram" viewBox="0 0 480 350" role="img" aria-label="45도 열린 문"><title>각도 체험 그림</title><g id="diagram-content"></g></svg>
+          <span class="drag-caption" id="drag-caption">동그란 손잡이를 잡고 움직여 보세요</span>
+        </div>
+        <div class="comparison" id="comparison" hidden></div>
+        <div class="angle-controls" id="angle-controls"><label for="angle-slider"><span>시작</span><span>한 바퀴</span></label><input id="angle-slider" type="range" min="0" max="360" value="45" step="1" aria-label="각도 조절"><div class="range-labels"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div><div class="presets"><button data-angle="45">45°</button><button data-angle="90">90° <span>직각</span></button><button data-angle="180">180°</button><button data-angle="270">270°</button><button data-angle="360">360°</button></div></div>
+        <div id="answer-options" class="answer-options" hidden></div>
+        <div class="quiz-actions" id="quiz-actions" hidden><button class="text-button" id="hint-button">✦ 힌트 보기</button><button class="primary" id="check-answer">정답 확인</button></div>
+        <p class="hint-message" id="hint-message" hidden></p>
+        <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+        <div class="completion" id="completion" hidden><div class="completion-star" aria-hidden="true">★</div><span class="eyebrow">오늘의 도전 완료</span><h2>각도와 한 뼘 더 친해졌어요!</h2><p>직접 움직이고, 생각하고, 끝까지 해냈어요.<br>별 다섯 개는 여러분의 것이에요.</p><div class="stars">★★★★★</div><button class="primary" id="retry">한 번 더 도전하기</button><button class="text-button" id="back-explore">자유롭게 움직여 보기</button></div>
+        <div class="activity-footer" id="activity-footer"><p><span aria-hidden="true">☺</span> 정답은 없어요. 마음껏 움직여 보세요!</p><button class="primary" id="next-step">각도 알아보기</button></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>모두에게 열려 있는 수학 시간</span><span id="save-status">배운 내용은 이 기기에 자동으로 저장돼요</span></footer>
+  </main>
+</body>
+</html>
